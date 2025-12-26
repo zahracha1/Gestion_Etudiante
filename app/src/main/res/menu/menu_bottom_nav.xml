@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:title="Accueil"
+        android:icon="@drawable/ic_home" />
+
+    <item
+        android:id="@+id/nav_add"
+        android:title="Ajouter"
+        android:icon="@drawable/ic_add" />
+
+    <item
+        android:id="@+id/nav_stats"
+        android:title="Statistiques"
+        android:icon="@drawable/ic_stats" />
+
+    <item
+        android:id="@+id/nav_logout"
+        android:title="Déconnexion"
+        android:icon="@drawable/ic_logout" />
+</menu>

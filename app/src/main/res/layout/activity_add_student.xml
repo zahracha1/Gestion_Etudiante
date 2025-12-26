@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <!-- En-tête avec bouton retour -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/purple"
+        android:elevation="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <Button
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/ic_back"
+                android:backgroundTint="@android:color/transparent"
+                android:padding="8dp" />
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Ajouter un étudiant"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="40dp" />
+        </LinearLayout>
+
+        <!-- Indicateur de progression -->
+        <LinearLayout
+            android:id="@+id/stepIndicator"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingVertical="10dp">
+
+            <TextView
+                android:id="@+id/step1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1"
+                android:background="@drawable/circle_step_active"
+                android:textColor="@android:color/white"
+                android:padding="10dp"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="30dp"
+                android:layout_height="2dp"
+                android:background="@android:color/white"
+                android:layout_gravity="center_vertical" />
+
+            <TextView
+                android:id="@+id/step2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2"
+                android:background="@drawable/circle_step_inactive"
+                android:textColor="@color/purple"
+                android:padding="10dp"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="30dp"
+                android:layout_height="2dp"
+                android:background="@android:color/white"
+                android:layout_gravity="center_vertical" />
+
+            <TextView
+                android:id="@+id/step3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3"
+                android:background="@drawable/circle_step_inactive"
+                android:textColor="@color/purple"
+                android:padding="10dp"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="30dp"
+                android:layout_height="2dp"
+                android:background="@android:color/white"
+                android:layout_gravity="center_vertical" />
+
+            <TextView
+                android:id="@+id/step4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4"
+                android:background="@drawable/circle_step_inactive"
+                android:textColor="@color/purple"
+                android:padding="10dp"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <!-- ÉTAPE 1: Informations Personnelles -->
+            <LinearLayout
+                android:id="@+id/step1Container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Informations Personnelles"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:gravity="start"
+                    android:textColor="@color/purple"
+                    android:paddingBottom="10dp" />
+
+                <!-- Nom -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nom *"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="10dp" />
+
+                <EditText
+                    android:id="@+id/inputNom"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/custom_edittext"
+                    android:hint="Entrez le nom"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <!-- Prénom -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Prénom *"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="15dp" />
+
+                <EditText
+                    android:id="@+id/inputPrenom"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/custom_edittext"
+                    android:hint="Entrez le prénom"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <!-- Date de naissance -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Date de naissance"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="15dp" />
+
+                <EditText
+                    android:id="@+id/inputDateNaissance"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/custom_edittext"
+                    android:hint="JJ/MM/AAAA"
+                    android:inputType="date"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+            </LinearLayout>
+
+            <!-- ÉTAPE 2: Informations de Contact -->
+            <LinearLayout
+                android:id="@+id/step2Container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Informations de Contact"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:gravity="start"
+                    android:textColor="@color/purple"
+                    android:paddingBottom="10dp" />
+
+                <!-- Email -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Email *"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="10dp" />
+
+                <EditText
+                    android:id="@+id/inputEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/custom_edittext"
+                    android:hint="exemple@university.ma"
+                    android:inputType="textEmailAddress"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <!-- Téléphone -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Téléphone *"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="15dp" />
+
+                <EditText
+                    android:id="@+id/inputTelephone"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/custom_edittext"
+                    android:hint="Numéro de téléphone"
+                    android:inputType="phone"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <!-- Adresse -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Adresse"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="15dp" />
+
+                <EditText
+                    android:id="@+id/inputAdresse"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/custom_edittext"
+                    android:hint="Adresse complète"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+            </LinearLayout>
+
+            <!-- ÉTAPE 3: Informations Académiques -->
+            <LinearLayout
+                android:id="@+id/step3Container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Informations Académiques"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:gravity="start"
+                    android:textColor="@color/purple"
+                    android:paddingBottom="10dp" />
+
+                <!-- Matricule -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Matricule *"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="10dp" />
+
+                <EditText
+                    android:id="@+id/inputMatricule"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/custom_edittext"
+                    android:hint="Numéro de matricule"
+                    android:inputType="number"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <!-- Classe/Année -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Classe/Année *"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="15dp" />
+
+                <EditText
+                    android:id="@+id/inputClasse"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/custom_edittext"
+                    android:hint="Ex: 2ème Année Informatique"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Note (sur 20)"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="15dp" />
+
+                <EditText
+                    android:id="@+id/inputGrade"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/custom_edittext"
+                    android:hint="Ex: 15.5"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <!-- Genre -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Genre"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="15dp" />
+
+                <RadioGroup
+                    android:id="@+id/radioGroupGenre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="8dp">
+
+                    <RadioButton
+                        android:id="@+id/radioHomme"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Homme"
+                        android:textSize="14sp" />
+
+                    <RadioButton
+                        android:id="@+id/radioFemme"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Femme"
+                        android:textSize="14sp" />
+
+                </RadioGroup>
+
+            </LinearLayout>
+
+            <!-- ÉTAPE 4: Photo de Profil -->
+            <LinearLayout
+                android:id="@+id/step4Container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Photo de Profil"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:gravity="start"
+                    android:textColor="@color/purple"
+                    android:paddingBottom="10dp" />
+
+                <!-- Zone de téléchargement d'image -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="30dp"
+                    android:background="@drawable/custom_edittext"
+                    android:layout_marginTop="10dp">
+
+                    <!-- Image de profil (par défaut ou sélectionnée) -->
+                    <ImageView
+                        android:id="@+id/imageProfile"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:src="@drawable/baseline_person_24"
+                        android:scaleType="centerCrop"
+                        android:background="@drawable/circle_background"
+                        android:padding="4dp" />
+
+                    <!-- Texte descriptif -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Ajouter une photo de profil"
+                        android:textSize="16sp"
+                        android:textColor="@color/text_dark"
+                        android:gravity="center"
+                        android:layout_marginTop="20dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Cliquez pour sélectionner une image"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_light"
+                        android:gravity="center"
+                        android:layout_marginTop="5dp" />
+
+                    <!-- Bouton pour choisir une photo -->
+                    <Button
+                        android:id="@+id/btnChoosePhoto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Choisir une photo"
+                        android:background="@drawable/btn_outline"
+                        android:textColor="@color/purple"
+                        android:textSize="14sp"
+                        android:layout_marginTop="20dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp" />
+
+                    <!-- Informations sur les formats acceptés -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Formats acceptés : JPG, PNG, GIF. Taille maximale : 2MB"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_light"
+                        android:gravity="center"
+                        android:layout_marginTop="15dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Boutons de navigation -->
+    <LinearLayout
+        android:id="@+id/navigationButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="16dp"
+        android:background="@color/white"
+        android:elevation="4dp">
+
+        <Button
+            android:id="@+id/btnPrevious"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1"
+            android:text="Précédent"
+            android:background="@drawable/btn_outline"
+            android:textColor="@color/purple"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnNext"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1"
+            android:text="Suivant"
+            android:background="@drawable/btn_primary"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:layout_marginStart="16dp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1"
+            android:text="Enregistrer"
+            android:background="@drawable/btn_primary"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:layout_marginStart="16dp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</LinearLayout>

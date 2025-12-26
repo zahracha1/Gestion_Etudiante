@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="years_array">
+        <item>1ère année</item>
+        <item>2ème année</item>
+        <item>3ème année</item>
+        <item>4ème année</item>
+        <item>5ème année</item>
+    </string-array>
+
+    <string-array name="fields_array">
+        <item>Informatique</item>
+        <item>Électronique</item>
+        <item>Mécanique</item>
+        <item>Génie Civil</item>
+    </string-array>
+</resources>
+    

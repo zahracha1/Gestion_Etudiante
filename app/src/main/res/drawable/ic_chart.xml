@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Graphique à barres simple -->
+    <group>
+        <!-- Barre 1 -->
+        <path
+            android:fillColor="#673AB7"
+            android:pathData="M5,20 L5,10 L7,10 L7,20 Z" />
+
+        <!-- Barre 2 -->
+        <path
+            android:fillColor="#673AB7"
+            android:pathData="M9,20 L9,14 L11,14 L11,20 Z" />
+
+        <!-- Barre 3 -->
+        <path
+            android:fillColor="#673AB7"
+            android:pathData="M13,20 L13,8 L15,8 L15,20 Z" />
+
+        <!-- Barre 4 -->
+        <path
+            android:fillColor="#673AB7"
+            android:pathData="M17,20 L17,12 L19,12 L19,20 Z" />
+    </group>
+
+</vector>
